@@ -1,11 +1,11 @@
-appId: ir.kelidban.typingtutor
-productName: Kelidban
-copyright: Copyright © 2026 Kelidban
+appId: ir.keyboardbaz.typingtutor
+productName: Keyboardbaz
+copyright: Copyright © 2026 Keyboardbaz
 
 extraMetadata:
-  name: kelidban
-  productName: Kelidban
-  description: آموزش هوشمند تایپ ۱۰ انگشتی فارسی و انگلیسی (کاملاً آفلاین)
+  name: keyboardbaz
+  productName: Keyboardbaz
+  description: کیبوردباز — آموزش هوشمند تایپ ۱۰ انگشتی فارسی و انگلیسی (کاملاً آفلاین)
   main: electron/main.cjs
 
 directories:
@@ -17,8 +17,22 @@ files:
   - electron/main.cjs
   - electron/icon.png
   - package.json
+  # Exclude source maps, tests and unnecessary files to reduce size
+  - "!**/*.map"
+  - "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}"
+  - "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}"
+  - "!**/node_modules/*.d.ts"
+  - "!**/node_modules/.bin"
+  - "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}"
+  - "!.editorconfig"
+  - "!**/._*"
+  - "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}"
+  - "!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}"
+  - "!**/{appveyor.yml,.travis.yml,circle.yml}"
+  - "!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}"
 
 asar: true
+compression: maximum
 
 win:
   icon: electron/icon.png
@@ -36,11 +50,12 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: کلیدبان
-  artifactName: Kelidban-Setup-${version}.exe
-  # Persian is not supported by electron-builder's bundled NSIS languages.
-  # Keep default English to avoid "undefined language id" warning treated as error.
+  shortcutName: کیبوردباز
+  artifactName: Keyboardbaz-Setup-${version}.exe
+  # Persian is not supported by electron-builder's bundled NSIS languages
   warningsAsErrors: false
+  # Better compression for smaller installer
+  differentialPackage: false
 
 portable:
-  artifactName: Kelidban-Portable-${version}.exe
+  artifactName: Keyboardbaz-Portable-${version}.exe

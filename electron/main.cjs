@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const APP_SCHEME = 'app';
-const APP_HOST = 'kelidban';
+const APP_HOST = 'keyboardbaz';
 const APP_ORIGIN = `${APP_SCHEME}://${APP_HOST}`;
 
 const MIME_TYPES = {
@@ -105,7 +105,7 @@ function createWindow() {
     height: 860,
     minWidth: 960,
     minHeight: 640,
-    title: 'کلیدبان — آموزش هوشمند تایپ ۱۰ انگشتی',
+    title: 'کیبوردباز — آموزش هوشمند تایپ ۱۰ انگشتی',
     backgroundColor: '#0b1019',
     show: false,
     autoHideMenuBar: true,
