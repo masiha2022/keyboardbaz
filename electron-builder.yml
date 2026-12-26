@@ -12,33 +12,34 @@ directories:
   output: release
   buildResources: electron
 
-# فقط فایل‌های ضروری
+# فقط فایل‌های ضروری — هیچ node_modulesای نباید وارد شود
 files:
   - dist/**/*
   - electron/main.cjs
   - electron/icon.png
   - package.json
-  - "!node_modules"
   - "!**/node_modules/**"
+  - "!node_modules"
   - "!**/*.map"
-  - "!**/*.md"
-  - "!**/LICENSE*"
-  - "!**/{test,tests,__tests__,example,examples,docs,doc}/**"
+  - "!**/*.{md,ts,tsx,jsx}"
+  - "!**/{test,tests,__tests__,example,examples,docs}/**"
 
 asar: true
 compression: maximum
 
-# حذف زبان‌های اضافی Electron (صرفه‌جویی قابل توجه در حجم)
+# فقط زبان انگلیسی Electron (کاهش ۳۰–۵۰ مگابایت)
 electronLanguages:
   - en-US
 
 win:
   icon: electron/icon.png
   target:
-    # فقط نسخه قابل حمل (کمترین حجم و بدون نیاز به نصب)
     - target: portable
       arch:
         - x64
 
 portable:
   artifactName: Keyboardbaz-Portable-${version}.exe
+
+# بعد از بسته‌بندی، زبان‌های اضافی را پاک کن (اگر electronLanguages کامل عمل نکرد)
+afterPack: ./scripts/afterPack-remove-locales.cjs
