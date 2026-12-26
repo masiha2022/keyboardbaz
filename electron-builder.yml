@@ -12,27 +12,27 @@ directories:
   output: release
   buildResources: electron
 
+# فقط فایل‌های ضروری را وارد بسته کن (مهم‌ترین عامل کاهش حجم)
 files:
   - dist/**/*
   - electron/main.cjs
   - electron/icon.png
   - package.json
-  # Exclude source maps, tests and unnecessary files to reduce size
+  # صراحتاً node_modules را حذف کن (چون همه چیز در dist باندل شده)
+  - "!node_modules"
+  - "!**/node_modules/**"
+  # حذف sourcemap و فایل‌های اضافی
   - "!**/*.map"
-  - "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}"
-  - "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}"
-  - "!**/node_modules/*.d.ts"
-  - "!**/node_modules/.bin"
-  - "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}"
-  - "!.editorconfig"
-  - "!**/._*"
-  - "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}"
-  - "!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}"
-  - "!**/{appveyor.yml,.travis.yml,circle.yml}"
-  - "!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}"
+  - "!**/*.md"
+  - "!**/LICENSE*"
+  - "!**/{test,tests,__tests__,example,examples,docs,doc}/**"
 
 asar: true
 compression: maximum
+
+# حذف زبان‌های اضافی Electron (صرفه‌جویی ۳۰ تا ۵۰ مگابایت)
+electronLanguages:
+  - en-US
 
 win:
   icon: electron/icon.png
@@ -52,10 +52,10 @@ nsis:
   createStartMenuShortcut: true
   shortcutName: کیبوردباز
   artifactName: Keyboardbaz-Setup-${version}.exe
-  # Persian is not supported by electron-builder's bundled NSIS languages
   warningsAsErrors: false
-  # Better compression for smaller installer
   differentialPackage: false
+  # فشرده‌سازی قوی‌تر نصاب
+  # (7z به صورت پیش‌فرض استفاده می‌شود)
 
 portable:
   artifactName: Keyboardbaz-Portable-${version}.exe
