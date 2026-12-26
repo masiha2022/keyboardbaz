@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>کلیدبان | آموزش هوشمند تایپ ۱۰ انگشتی فارسی و انگلیسی</title>
+    <meta
+      name="description"
+      content="برنامه هوشمند و پیشرفته آموزش تایپ ده‌انگشتی برای زبان‌های فارسی و انگلیسی با تشخیص خودکار نوع کیبورد، الگوریتم تطبیقی، راهنمای انگشت‌ها، نقشه حرارتی و بازی‌های سرعتی."
+    />
+    <meta property="og:title" content="کلیدبان | آموزش هوشمند تایپ ۱۰ انگشتی فارسی و انگلیسی" />
+    <meta
+      property="og:description"
+      content="آموزش حرفه‌ای تایپ ۱۰ انگشتی فارسی و انگلیسی با تشخیص خودکار استاندارد کیبورد (ISIRI 9147، قدیمی، مک، QWERTY/Dvorak/Colemak و ANSI/ISO)."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b1019" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="کلیدبان" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <script>
+      (function () {
+        try {
+          var active = localStorage.getItem('kelidban_active_profile_v1') || 'default';
+          var key = active === 'default' ? 'kelidban_typing_studio_v1' : 'kelidban_typing_studio_v1_' + active;
+          var raw = localStorage.getItem(key);
+          var isDark = true;
+          if (raw) {
+            var s = JSON.parse(raw).settings;
+            if (s) {
+              var mode = s.themeMode || s.theme;
+              if (mode === 'light') isDark = false;
+              else if (mode === 'auto') isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+          }
+          document.documentElement.classList.toggle('dark', isDark);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-accent/20 selection:text-ink">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

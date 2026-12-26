@@ -1,0 +1,36 @@
+appId: ir.kelidban.typingtutor
+productName: Kelidban
+copyright: Copyright © 2026 Kelidban
+extraMetadata:
+  name: kelidban
+  productName: Kelidban
+  description: آموزش هوشمند تایپ ۱۰ انگشتی فارسی و انگلیسی (کاملاً آفلاین)
+  main: electron/main.cjs
+directories:
+  output: release
+  buildResources: electron
+files:
+  - dist/**/*
+  - electron/main.cjs
+  - electron/icon.png
+  - package.json
+asar: true
+win:
+  icon: electron/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: کلیدبان
+  artifactName: Kelidban-Setup-${version}.exe
+portable:
+  artifactName: Kelidban-Portable-${version}.exe
