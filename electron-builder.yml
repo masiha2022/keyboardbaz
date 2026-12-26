@@ -12,16 +12,14 @@ directories:
   output: release
   buildResources: electron
 
-# فقط فایل‌های ضروری را وارد بسته کن (مهم‌ترین عامل کاهش حجم)
+# فقط فایل‌های ضروری
 files:
   - dist/**/*
   - electron/main.cjs
   - electron/icon.png
   - package.json
-  # صراحتاً node_modules را حذف کن (چون همه چیز در dist باندل شده)
   - "!node_modules"
   - "!**/node_modules/**"
-  # حذف sourcemap و فایل‌های اضافی
   - "!**/*.map"
   - "!**/*.md"
   - "!**/LICENSE*"
@@ -30,32 +28,17 @@ files:
 asar: true
 compression: maximum
 
-# حذف زبان‌های اضافی Electron (صرفه‌جویی ۳۰ تا ۵۰ مگابایت)
+# حذف زبان‌های اضافی Electron (صرفه‌جویی قابل توجه در حجم)
 electronLanguages:
   - en-US
 
 win:
   icon: electron/icon.png
   target:
-    - target: nsis
-      arch:
-        - x64
+    # فقط نسخه قابل حمل (کمترین حجم و بدون نیاز به نصب)
     - target: portable
       arch:
         - x64
-
-nsis:
-  oneClick: false
-  perMachine: false
-  allowToChangeInstallationDirectory: true
-  createDesktopShortcut: true
-  createStartMenuShortcut: true
-  shortcutName: کیبوردباز
-  artifactName: Keyboardbaz-Setup-${version}.exe
-  warningsAsErrors: false
-  differentialPackage: false
-  # فشرده‌سازی قوی‌تر نصاب
-  # (7z به صورت پیش‌فرض استفاده می‌شود)
 
 portable:
   artifactName: Keyboardbaz-Portable-${version}.exe

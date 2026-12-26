@@ -5,7 +5,7 @@
 ### مربی هوشمند و کاملاً آفلاین آموزش تایپ ۱۰ انگشتی فارسی و انگلیسی
 
 [![License](https://img.shields.io/badge/license-Free%20for%20Education-green)](#لایسنس)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20PWA%20%7C%20Offline-blue)](#نسخه‌های-قابل-دانلود)
+[![Platform](https://img.shields.io/badge/platform-Windows%20Portable%20%7C%20PWA%20%7C%20Offline-blue)](#نسخه‌های-قابل-دانلود)
 [![Offline](https://img.shields.io/badge/offline-100%25-brightgreen)](#حریم-خصوصی-و-آفلاین)
 [![Persian](https://img.shields.io/badge/زبان-فارسی%20%2B%20انگلیسی-orange)](#پشتیبانی-چیدمان‌ها)
 
@@ -58,28 +58,26 @@
 
 ## نسخه‌های قابل دانلود
 
-پس از اجرای موفق GitHub Actions، سه خروجی اصلی تولید می‌شود:
+پس از اجرای موفق GitHub Actions، خروجی اصلی تولید می‌شود:
 
 | فایل | توضیح |
 |------|--------|
-| `Keyboardbaz-Setup-<version>.exe` | نصاب استاندارد ویندوز (با میانبر دسکتاپ و منوی استارت) |
-| `Keyboardbaz-Portable-<version>.exe` | نسخه قابل حمل تک‌فایل — مناسب فلش و سیستم‌های بدون نصب |
-| `Keyboardbaz-Offline-Web-v<version>.zip` | بسته کامل وب آفلاین (قابل اجرا با مرورگر یا سرور محلی) |
+| `Keyboardbaz-Portable-<version>.exe` | نسخه قابل حمل تک‌فایل — بدون نیاز به نصب، مناسب فلش و هر سیستم ویندوزی |
 
 ### روش ساخت از GitHub
 
 **۱. اجرای دستی**
 1. به تب **Actions** بروید.
-2. workflow با نام **Build Windows App & Offline Bundle** را انتخاب کنید.
+2. workflow با نام **Build Windows App (Portable)** را انتخاب کنید.
 3. روی **Run workflow** کلیک کنید و نسخه دلخواه را وارد کنید.
-4. پس از اتمام، فایل‌ها را از بخش **Artifacts** دانلود کنید.
+4. پس از اتمام، فایل را از بخش **Artifacts** دانلود کنید.
 
 **۲. انتشار خودکار با تگ**
 ```bash
 git tag v1.0.0
 git push origin v1.0.0
 ```
-با پوش کردن تگ با پیشوند `v`، یک Release خودکار ساخته می‌شود و هر سه فایل به آن پیوست می‌گردد.
+با پوش کردن تگ با پیشوند `v`، یک Release خودکار ساخته می‌شود و فایل Portable به آن پیوست می‌گردد.
 
 ---
 
@@ -116,12 +114,11 @@ python3 -m http.server 8080
 # نصب وابستگی‌ها
 npm install --legacy-peer-deps
 
-# ساخت بسته آفلاین + فایل‌های ویندوز
+# ساخت بسته آفلاین + فایل Portable ویندوز
 npm run dist:win
 ```
 
-خروجی‌ها در پوشه `release/` قرار می‌گیرند:
-- `Keyboardbaz-Setup-1.0.0.exe`
+خروجی در پوشه `release/` قرار می‌گیرد:
 - `Keyboardbaz-Portable-1.0.0.exe`
 
 > **نکته:** نسخه دسکتاپ از پروتکل داخلی `app://keyboardbaz` استفاده می‌کند. بنابراین بدون باز کردن هیچ پورتی و بدون نیاز به اینترنت، فونت‌ها، Service Worker، `localStorage` و `IndexedDB` به‌صورت پایدار کار می‌کنند.
@@ -156,7 +153,7 @@ npm run build:offline
 
 ```
 ├── .github/workflows/
-│   └── build-windows.yml     # ساخت خودکار EXE و ZIP آفلاین
+│   └── build-windows.yml     # ساخت خودکار نسخه Portable
 ├── electron/
 │   ├── main.cjs              # پوسته دسکتاپ آفلاین با پروتکل app://keyboardbaz
 │   └── icon.png              # آیکون برنامه
@@ -172,7 +169,7 @@ npm run build:offline
 │   ├── components/           # رابط کاربری (تمرین، کیبورد مجازی، دوره، بازی، گزارش)
 │   ├── data/                 # چیدمان‌های کیبورد و درس‌ها
 │   └── lib/                  # هسته تطبیق، BiDi، موتور هوشمند، ذخیره‌سازی و تست‌ها
-├── electron-builder.yml      # تنظیمات بسته‌بندی ویندوز (فشرده‌سازی حداکثر)
+├── electron-builder.yml      # تنظیمات بسته‌بندی (فقط Portable + فشرده‌سازی حداکثر)
 └── vite.config.ts            # تنظیمات Vite + Service Worker آفلاین
 ```
 
@@ -201,12 +198,14 @@ npm run build:offline
 
 ## بهینه‌سازی حجم
 
-فایل‌های خروجی با تنظیمات زیر برای کمترین حجم ممکن ساخته می‌شوند:
+فایل خروجی با تنظیمات زیر برای کمترین حجم ممکن ساخته می‌شود:
 
-- `compression: maximum` در electron-builder
-- حذف sourcemapها و فایل‌های غیرضروری
+- فقط هدف **Portable** (بدون نصاب NSIS)
+- `compression: maximum`
+- حذف کامل `node_modules` از بسته نهایی
+- حذف زبان‌های اضافی Electron (`electronLanguages: ["en-US"]`)
+- حذف sourcemap و فایل‌های غیرضروری
 - استفاده از ASAR
-- فشرده‌سازی 7z در نصاب NSIS
 
 ---
 
