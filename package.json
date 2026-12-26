@@ -1,16 +1,20 @@
 {
-  "name": "react-example",
+  "name": "kelidban",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "کلیدبان — مربی هوشمند و کاملاً آفلاین آموزش تایپ ۱۰ انگشتی فارسی و انگلیسی",
+  "author": "Kelidban",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist offline server.js",
+    "clean": "rm -rf dist offline server.js release",
     "build:offline": "vite build && node scripts/prepare-offline.mjs",
     "test": "tsx src/lib/__tests__/typingCore.test.ts",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "dist:win": "npm run build:offline && electron-builder --win nsis portable --x64 --config electron-builder.yml"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
@@ -29,7 +33,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
