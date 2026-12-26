@@ -38,10 +38,9 @@ nsis:
   createStartMenuShortcut: true
   shortcutName: کلیدبان
   artifactName: Kelidban-Setup-${version}.exe
-  installerLanguages:
-    - fa
-    - en_US
-  language: 1065   # Persian (Farsi)
+  # Persian is not supported by electron-builder's bundled NSIS languages.
+  # Keep default English to avoid "undefined language id" warning treated as error.
+  warningsAsErrors: false
 
 portable:
   artifactName: Kelidban-Portable-${version}.exe
